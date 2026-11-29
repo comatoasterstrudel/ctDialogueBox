@@ -161,6 +161,8 @@ class CtDialogueBox extends FlxSpriteGroup{
     
     var lastPositionModifier:FlxPoint;
 
+    public var textReplacements:Array<Array<String>> = [];
+
     public static var initiated:Bool  = false;
     
     public static var registry:CtJsonRegistry;
@@ -416,12 +418,12 @@ class CtDialogueBox extends FlxSpriteGroup{
             lastText = currentText;
             currentText = lastText + dialogueData.dialogue;
             
-            textbox.prepareString(replaceTextEffects(currentText));
+            textbox.prepareString(replaceText(currentText));
         } else {
             lastText = currentText;
             currentText = dialogueData.dialogue;
             
-            textbox.setText(replaceTextEffects(currentText));            
+            textbox.setText(replaceText(currentText));            
         }
         
         //set the proper text speed
@@ -626,6 +628,14 @@ class CtDialogueBox extends FlxSpriteGroup{
         });
     }
     
+    public function setTextReplacements(replace:Array<Array<String>>){
+        if(replace == null){
+            this.textReplacements = [];
+        } else {
+            this.textReplacements = replace;
+        } 
+    }
+
     /**
      * call this to load which json files to play on this dialogue box.
      * @param dialogueNames the names of the json files to play. eg: ['dia_one', 'subfolder/dia_two']
@@ -774,6 +784,17 @@ class CtDialogueBox extends FlxSpriteGroup{
             input = input.replace(i[0], i[1]);    
         }
         
+        return input;
+    }
+
+    function replaceText(input:String):String
+    {
+        for(i in textReplacements){
+            input = input.replace(i[0], i[1]);    
+        }
+
+        input = replaceTextEffects(input);
+
         return input;
     }
 
